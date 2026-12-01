@@ -47,13 +47,13 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.Asyncs.Initializers" Version="11.0.147" />
+        <PackageReference Include="Soenneker.Asyncs.Initializers" Version="11.0.148" />
         <PackageReference Include="Soenneker.Blazor.Utils.InteropEventListener" Version="11.0.4237" />
-        <PackageReference Include="Soenneker.Blazor.Utils.ResourceLoader" Version="11.0.1871" />
+        <PackageReference Include="Soenneker.Blazor.Utils.ResourceLoader" Version="11.0.1872" />
         <PackageReference Include="Soenneker.DataTables.Dtos.Column" Version="11.0.44" />
         <PackageReference Include="Soenneker.DataTables.Dtos.ServerResponse" Version="11.0.41" />
         <PackageReference Include="Soenneker.DataTables.Dtos.ServerSideRequest" Version="11.0.44" />
-        <PackageReference Include="Soenneker.Lepton.Suite" Version="11.0.155" />
+        <PackageReference Include="Soenneker.Lepton.Suite" Version="11.0.156" />
     </ItemGroup>
     <ItemGroup>
         <InternalsVisibleTo Include="Soenneker.Blazor.DataTables.TrimSmoke" />
@@ -62,6 +62,6 @@
         <PackageReference Include="Soenneker.Blazor.Extensions.IJSObjectReferences" Version="11.0.11" />
     </ItemGroup>
     <ItemGroup>
-        <PackageReference Include="Soenneker.Gen.Web.Minifier" Version="11.0.97" PrivateAssets="all" />
+        <PackageReference Include="Soenneker.Gen.Web.Minifier" Version="11.0.98" PrivateAssets="all" />
     </ItemGroup>
 </Project>
