@@ -47,7 +47,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.Asyncs.Initializers" Version="11.0.152" />
+        <PackageReference Include="Soenneker.Asyncs.Initializers" Version="11.0.153" />
         <PackageReference Include="Soenneker.Blazor.Utils.InteropEventListener" Version="11.0.4246" />
         <PackageReference Include="Soenneker.Blazor.Utils.ResourceLoader" Version="11.0.1891" />
         <PackageReference Include="Soenneker.DataTables.Dtos.Column" Version="11.0.45" />
@@ -59,7 +59,7 @@
         <InternalsVisibleTo Include="Soenneker.Blazor.DataTables.TrimSmoke" />
     </ItemGroup>
     <ItemGroup>
-        <PackageReference Include="Soenneker.Blazor.Extensions.IJSObjectReferences" Version="11.0.12" />
+        <PackageReference Include="Soenneker.Blazor.Extensions.IJSObjectReferences" Version="11.0.13" />
     </ItemGroup>
     <ItemGroup>
         <PackageReference Include="Soenneker.Gen.Web.Minifier" Version="11.0.109" PrivateAssets="all" />
