@@ -10,6 +10,7 @@ namespace Soenneker.Blazor.DataTables.Options;
 public class DataTableContinuationTokenPaging
 {
     private readonly Dictionary<int, string> _pageTokens = new();
+    private readonly List<int> _tokenPages = [];
     private readonly Dictionary<int, int> _pageCounts = new();
     private int _knownRecords;
     private int _maxPage = -1;
@@ -75,15 +76,17 @@ public class DataTableContinuationTokenPaging
             throw new ArgumentException("pageNumber must be non-negative", nameof(pageNumber));
         }
 
-        if (continuationToken == null)
+        string token = continuationToken ?? string.Empty;
+        if (!_pageTokens.TryAdd(pageNumber, token))
         {
-            // Store null tokens as empty string to distinguish from missing tokens
-            _pageTokens[pageNumber] = string.Empty;
+            _pageTokens[pageNumber] = token;
+            return;
         }
+
+        if (_tokenPages.Count == 0 || pageNumber > _tokenPages[^1])
+            _tokenPages.Add(pageNumber);
         else
-        {
-            _pageTokens[pageNumber] = continuationToken;
-        }
+            _tokenPages.Insert(~_tokenPages.BinarySearch(pageNumber), pageNumber);
     }
 
     /// <summary>
@@ -225,6 +228,7 @@ public class DataTableContinuationTokenPaging
     public void Reset()
     {
         _pageTokens.Clear();
+        _tokenPages.Clear();
         _pageCounts.Clear();
         _knownRecords = 0;
         _maxPage = -1;
@@ -292,56 +296,20 @@ public class DataTableContinuationTokenPaging
         }
 
         // If we have a direct token for the requested page, use it
-        string? directToken = GetContinuationToken(requestedPage);
+        if (_pageTokens.TryGetValue(requestedPage, out string? token))
+            return token.Length == 0 ? null : token;
 
-        if (directToken != null)
-        {
-            return directToken;
-        }
-
-        // If the requested page has a stored null token, return null
-        if (_pageTokens.ContainsKey(requestedPage))
-        {
+        if (_tokenPages.Count == 0)
             return null;
-        }
 
-        // Find the closest known page that we can navigate from
-        int closestPage = FindClosestPage(requestedPage);
+        int upper = ~_tokenPages.BinarySearch(requestedPage);
+        if (upper == 0)
+            return GetContinuationToken(_tokenPages[0]);
 
-        if (closestPage >= 0)
-        {
-            string? closestPageToken = GetContinuationToken(closestPage);
+        int lowerPage = _tokenPages[upper - 1];
+        if (upper == _tokenPages.Count || requestedPage - lowerPage <= _tokenPages[upper] - requestedPage)
+            return GetContinuationToken(lowerPage);
 
-            // If the closest page has a null token, return null
-            return closestPageToken;
-        }
-
-        // No known pages, start from beginning
-        return null;
+        return GetContinuationToken(_tokenPages[upper]);
     }
-
-    /// <summary>
-    /// Finds the closest page to the requested page that has a stored token.
-    /// </summary>
-    /// <param name="requestedPage">The page number to find the closest page for.</param>
-    /// <returns>The closest page number, or -1 if no pages are found.</returns>
-    private int FindClosestPage(int requestedPage)
-    {
-        int closestPage = -1;
-        var minDistance = int.MaxValue;
-
-        foreach (KeyValuePair<int, string> kvp in _pageTokens)
-        {
-            int pageNum = kvp.Key;
-            int distance = Math.Abs(pageNum - requestedPage);
-
-            if (distance < minDistance || (distance == minDistance && pageNum < closestPage))
-            {
-                minDistance = distance;
-                closestPage = pageNum;
-            }
-        }
-
-        return closestPage;
-    }
-} 
+}
