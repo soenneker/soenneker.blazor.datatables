@@ -54,15 +54,15 @@
         <PackageReference Include="Soenneker.DataTables.Dtos.Column" Version="11.0.47" />
         <PackageReference Include="Soenneker.DataTables.Dtos.ServerResponse" Version="11.0.46" />
         <PackageReference Include="Soenneker.DataTables.Dtos.ServerSideRequest" Version="11.0.48" />
-        <PackageReference Include="Soenneker.Lepton.Suite" Version="11.0.185" />
+        <PackageReference Include="Soenneker.Lepton.Suite" Version="11.0.189" />
     </ItemGroup>
     <ItemGroup>
         <InternalsVisibleTo Include="Soenneker.Blazor.DataTables.TrimSmoke" />
     </ItemGroup>
     <ItemGroup>
-        <PackageReference Include="Soenneker.Blazor.Extensions.IJSObjectReferences" Version="11.0.18" />
+        <PackageReference Include="Soenneker.Blazor.Extensions.IJSObjectReferences" Version="11.0.19" />
     </ItemGroup>
     <ItemGroup>
-        <PackageReference Include="Soenneker.Gen.Web.Minifier" Version="11.0.163" PrivateAssets="all" />
+        <PackageReference Include="Soenneker.Gen.Web.Minifier" Version="11.0.165" PrivateAssets="all" />
     </ItemGroup>
 </Project>
