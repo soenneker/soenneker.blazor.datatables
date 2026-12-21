@@ -14,6 +14,27 @@ public sealed class ContinuationTokenTests
     private readonly Mock<ILogger<DataTable>> _mockLogger = new();
 
     [Test]
+    public void OverwritingPage_ShouldReplaceCountsAndTokensWithoutAddingPages()
+    {
+        var paging = new DataTableContinuationTokenPaging { HasMorePages = false };
+        paging.SetPageRecordCount(3, 12);
+        paging.SetPageRecordCount(1, 10);
+        paging.SetPageRecordCount(3, 4);
+        paging.SetContinuationToken(3, "old");
+        paging.SetContinuationToken(1, "first");
+        paging.SetContinuationToken(3, "new");
+
+        paging.CalculateTotalRecords(10).Should().Be(14);
+        paging.GetContinuationToken(3).Should().Be("new");
+        paging.GetBestTokenForPage(4, 10).Should().Be("new");
+        paging.SetContinuationToken(3, null);
+        paging.GetContinuationToken(3).Should().BeNull();
+        paging.Reset();
+        paging.GetPageRecordCount(3).Should().Be(0);
+        paging.GetContinuationToken(1).Should().BeNull();
+    }
+
+    [Test]
     public void DataTableServerResponse_ShouldSupportContinuationToken()
     {
         // Arrange

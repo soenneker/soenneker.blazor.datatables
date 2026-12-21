@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Runtime.InteropServices;
 using System;
 
 namespace Soenneker.Blazor.DataTables.Options;
@@ -76,12 +77,10 @@ public class DataTableContinuationTokenPaging
             throw new ArgumentException("pageNumber must be non-negative", nameof(pageNumber));
         }
 
-        string token = continuationToken ?? string.Empty;
-        if (!_pageTokens.TryAdd(pageNumber, token))
-        {
-            _pageTokens[pageNumber] = token;
+        ref string? slot = ref CollectionsMarshal.GetValueRefOrAddDefault(_pageTokens, pageNumber, out bool exists);
+        slot = continuationToken ?? string.Empty;
+        if (exists)
             return;
-        }
 
         if (_tokenPages.Count == 0 || pageNumber > _tokenPages[^1])
             _tokenPages.Add(pageNumber);
@@ -123,9 +122,9 @@ public class DataTableContinuationTokenPaging
             throw new ArgumentException("recordCount must be non-negative", nameof(recordCount));
         }
 
-        _pageCounts.TryGetValue(pageNumber, out int previousCount);
-        _pageCounts[pageNumber] = recordCount;
-        _knownRecords += recordCount - previousCount;
+        ref int count = ref CollectionsMarshal.GetValueRefOrAddDefault(_pageCounts, pageNumber, out _);
+        _knownRecords += recordCount - count;
+        count = recordCount;
         _maxPage = Math.Max(_maxPage, pageNumber);
     }
 

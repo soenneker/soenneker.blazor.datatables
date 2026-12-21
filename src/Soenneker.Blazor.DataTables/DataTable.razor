@@ -85,7 +85,7 @@
     private string? _continuationToken;
     private readonly DataTableContinuationTokenPaging _pagingHelper = new();
 
-    private string? _lastFingerprint;
+    private (string Search, int Length, string? Order, string? Columns)? _lastFingerprint;
 
     [Parameter]
     public bool Visible { get; set; } = true;
@@ -249,7 +249,7 @@
                 if (request.Length <= 0)
                     return EmptyServerResponse(draw, "Continuation-token paging requires a positive page length.");
 
-                string fp = Fingerprint(request);
+                var fp = Fingerprint(request);
 
                 if (fp != _lastFingerprint)
                 {
@@ -314,10 +314,12 @@
         }
     }
 
-    private static string Fingerprint(DataTableServerSideRequest request)
+    private static (string Search, int Length, string? Order, string? Columns) Fingerprint(DataTableServerSideRequest request)
     {
         // anything that changes the result set must appear here
-        return $"{request.Search?.Value}|{request.Length}|{JsonUtil.Serialize(request.Order, LibraryJsonContext.Get<List<DataTableOrderRequest>?>())}|{JsonUtil.Serialize(request.Columns, LibraryJsonContext.Get<List<DataTableColumnRequest>?>())}";
+        return (request.Search?.Value ?? string.Empty, request.Length,
+            JsonUtil.Serialize(request.Order, LibraryJsonContext.Get<List<DataTableOrderRequest>?>()),
+            JsonUtil.Serialize(request.Columns, LibraryJsonContext.Get<List<DataTableColumnRequest>?>()));
     }
 
     private string EmptyServerResponse(int draw, string? error = null)
