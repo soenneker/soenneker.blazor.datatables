@@ -136,7 +136,9 @@ public sealed class DataTablesInterop : IDataTablesInterop
         using (source)
         {
             IJSObjectReference module = await _moduleImportUtil.GetContentModuleReference(_modulePath, linked);
-            string identifier = functionName.Replace("DataTablesInterop.", "", StringComparison.Ordinal);
+            string identifier = functionName is "addEventListener" or "DataTablesInterop.addEventListener"
+                ? "addEventListener"
+                : functionName.Replace("DataTablesInterop.", "", StringComparison.Ordinal);
             await module.InvokeVoidWithContextAsync(identifier, linked, elementId, eventName, dotNetCallback);
         }
     }
