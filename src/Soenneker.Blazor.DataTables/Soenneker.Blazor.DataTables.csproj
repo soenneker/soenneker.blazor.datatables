@@ -50,7 +50,7 @@
     <ItemGroup>
         <PackageReference Include="Soenneker.Asyncs.Initializers" Version="11.0.169" />
         <PackageReference Include="Soenneker.Blazor.Utils.InteropEventListener" Version="11.0.4291" />
-        <PackageReference Include="Soenneker.Blazor.Utils.ResourceLoader" Version="11.0.2012" />
+        <PackageReference Include="Soenneker.Blazor.Utils.ResourceLoader" Version="11.0.2014" />
         <PackageReference Include="Soenneker.DataTables.Dtos.Column" Version="11.0.48" />
         <PackageReference Include="Soenneker.DataTables.Dtos.ServerResponse" Version="11.0.47" />
         <PackageReference Include="Soenneker.DataTables.Dtos.ServerSideRequest" Version="11.0.49" />
