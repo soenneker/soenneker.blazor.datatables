@@ -55,7 +55,7 @@
         <PackageReference Include="Soenneker.DataTables.Dtos.ServerResponse" Version="11.0.47" />
         <PackageReference Include="Soenneker.DataTables.Dtos.ServerSideRequest" Version="11.0.49" />
         <PackageReference Include="Soenneker.Lepton.Suite" Version="11.0.202" />
-        <PackageReference Include="Soenneker.Utils.Json" Version="11.0.2884" />
+        <PackageReference Include="Soenneker.Utils.Json" Version="11.0.2885" />
     </ItemGroup>
     <ItemGroup>
         <InternalsVisibleTo Include="Soenneker.Blazor.DataTables.TrimSmoke" />
